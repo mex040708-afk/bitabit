@@ -18,5 +18,10 @@
         <item name="android:statusBarColor">@color/bb_background</item>
         <item name="android:navigationBarColor">@color/bb_panel</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="popupMenuStyle">@style/Bb.PopupMenu</item>
+    </style>
+
+    <style name="Bb.PopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@color/bb_panel</item>
     </style>
 </resources>

@@ -14,4 +14,6 @@
     <color name="bb_on_accent">#ffffff</color>
     <!-- Respuesta al pulsar: el acento al 30 %. -->
     <color name="bb_pressed">#4d7c3aed</color>
+    <!-- Respuesta al pulsar sobre un fondo de acento: blanco al 30 %. -->
+    <color name="bb_pressed_on_accent">#4dffffff</color>
 </resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Átomos de la interfaz (ADR-024): los layouts los usan y no ponen colores ni tamaños
+         de texto sueltos. -->
+    <style name="Bb.Text" parent="">
+        <item name="android:textColor">@color/bb_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Bb.Text.Secondary">
+        <item name="android:textColor">@color/bb_text_muted</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Bb.Text.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Bb.Text.Error">
+        <item name="android:textColor">@color/bb_error</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Bb.Input" parent="Bb.Text">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Bb.Button" parent="">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="Bb.Button.Primary">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/bb_on_accent</item>
+    </style>
+
+    <style name="Bb.Button.Secondary">
+        <item name="android:background">@drawable/bg_button_secondary</item>
+        <item name="android:textColor">@color/bb_accent_light</item>
+    </style>
+
+    <style name="Bb.Button.Icon" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_button_icon</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <style name="Bb.Tab" parent="Bb.Text">
+        <item name="android:background">@drawable/bg_tab</item>
+        <item name="android:textColor">@color/bb_tab_text</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Bb.Row" parent="">
+        <item name="android:background">@drawable/bg_row</item>
+    </style>
+
+    <style name="Bb.Cover" parent="">
+        <item name="android:background">@drawable/bg_cover_placeholder</item>
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+</resources>
