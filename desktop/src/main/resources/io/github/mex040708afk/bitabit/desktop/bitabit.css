@@ -7,55 +7,99 @@
  *   morado claro #b79cff sobre #0a0a0d ... 8,6:1
  *   error  #ff7b7b sobre #131317 ......... 7,6:1
  */
+
+/* Tokens (atomic design, ADR-027): los únicos sitios con colores en hexadecimal. */
 .root {
-    -fx-base: #1b1b21;
-    -fx-background: #0a0a0d;
-    -fx-control-inner-background: #101014;
-    -fx-control-inner-background-alt: #131318;
-    -fx-accent: #7c3aed;
-    -fx-focus-color: #b79cff;
+    -bb-bg: #0a0a0d;
+    -bb-panel: #131317;
+    -bb-field: #101014;
+    -bb-raised: #1b1b21;
+    -bb-hover: #1f1f27;
+    -bb-line: #26262e;
+    -bb-line-strong: #33333d;
+    -bb-thumb: #3d3d49;
+    -bb-text: #ece8f5;
+    -bb-text-muted: #9a96a8;
+    -bb-accent: #7c3aed;
+    -bb-accent-hover: #8d52f0;
+    -bb-accent-pressed: #6a2fd1;
+    -bb-accent-dim: #5b2bb3;
+    -bb-accent-wash: #2a1a4d;
+    -bb-accent-light: #b79cff;
+    -bb-error: #ff7b7b;
+    -bb-row-alt: #131318;
+    -bb-on-accent: #ffffff;
+}
+
+.root {
+    -fx-base: -bb-raised;
+    -fx-background: -bb-bg;
+    -fx-control-inner-background: -bb-field;
+    -fx-control-inner-background-alt: -bb-row-alt;
+    -fx-accent: -bb-accent;
+    -fx-focus-color: -bb-accent-light;
     -fx-faint-focus-color: #b79cff33;
-    -fx-text-base-color: #ece8f5;
-    -fx-text-background-color: #ece8f5;
-    -fx-text-inner-color: #ece8f5;
-    -fx-prompt-text-fill: #9a96a8;
-    -fx-selection-bar: #7c3aed;
-    -fx-selection-bar-non-focused: #5b2bb3;
-    -fx-selection-bar-text: #ffffff;
-    -fx-box-border: #26262e;
-    -fx-background-color: #0a0a0d;
+    -fx-text-base-color: -bb-text;
+    -fx-text-background-color: -bb-text;
+    -fx-text-inner-color: -bb-text;
+    -fx-prompt-text-fill: -bb-text-muted;
+    -fx-selection-bar: -bb-accent;
+    -fx-selection-bar-non-focused: -bb-accent-dim;
+    -fx-selection-bar-text: -bb-on-accent;
+    -fx-box-border: -bb-line;
+    -fx-background-color: -bb-bg;
     -fx-font-family: "Segoe UI";
 }
 
 .label {
-    -fx-text-fill: #ece8f5;
+    -fx-text-fill: -bb-text;
 }
 
 .muted {
-    -fx-text-fill: #9a96a8;
+    -fx-text-fill: -bb-text-muted;
 }
 
 .small {
     -fx-font-size: 11px;
 }
 
+/* Átomos de texto (ADR-027) */
+.caption {
+    -fx-text-fill: -bb-text-muted;
+    -fx-font-size: 11px;
+}
+
+.heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.display {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.unnamed {
+    -fx-font-style: italic;
+}
+
 .error {
-    -fx-text-fill: #ff7b7b;
+    -fx-text-fill: -bb-error;
 }
 
 /* Menú lateral y barra de reproducción: un paso más claros que el fondo. */
 .side-menu,
 .player-bar {
-    -fx-background-color: #131317;
+    -fx-background-color: -bb-panel;
 }
 
 .side-menu {
-    -fx-border-color: #26262e;
+    -fx-border-color: -bb-line;
     -fx-border-width: 0 1 0 0;
 }
 
 .player-bar {
-    -fx-border-color: #26262e;
+    -fx-border-color: -bb-line;
     -fx-border-width: 1 0 0 0;
 }
 
@@ -63,49 +107,49 @@
 .nav-button:hover {
     -fx-background-color: transparent;
     -fx-background-radius: 6;
-    -fx-text-fill: #ece8f5;
+    -fx-text-fill: -bb-text;
     -fx-padding: 8 12 8 12;
     -fx-font-size: 13px;
 }
 
 .nav-button:hover {
-    -fx-background-color: #1f1f27;
+    -fx-background-color: -bb-hover;
 }
 
 .nav-button:selected {
-    -fx-background-color: #2a1a4d;
-    -fx-text-fill: #b79cff;
+    -fx-background-color: -bb-accent-wash;
+    -fx-text-fill: -bb-accent-light;
     -fx-font-weight: bold;
 }
 
 .button {
-    -fx-background-color: #26262e;
+    -fx-background-color: -bb-line;
     -fx-background-radius: 6;
-    -fx-text-fill: #ece8f5;
+    -fx-text-fill: -bb-text;
 }
 
 .button:hover {
-    -fx-background-color: #33333d;
+    -fx-background-color: -bb-line-strong;
 }
 
 .button:pressed {
-    -fx-background-color: #3d3d49;
+    -fx-background-color: -bb-thumb;
 }
 
 .button:default,
 .button.primary {
-    -fx-background-color: #7c3aed;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -bb-accent;
+    -fx-text-fill: -bb-on-accent;
 }
 
 .button:default:hover,
 .button.primary:hover {
-    -fx-background-color: #8d52f0;
+    -fx-background-color: -bb-accent-hover;
 }
 
 .button:default:pressed,
 .button.primary:pressed {
-    -fx-background-color: #6a2fd1;
+    -fx-background-color: -bb-accent-pressed;
 }
 
 .button:disabled {
@@ -114,27 +158,27 @@
 
 .button:focused {
     -fx-background-insets: 0;
-    -fx-border-color: #b79cff;
+    -fx-border-color: -bb-accent-light;
     -fx-border-radius: 6;
 }
 
 .play-button {
-    -fx-background-color: #7c3aed;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -bb-accent;
+    -fx-text-fill: -bb-on-accent;
     -fx-background-radius: 20;
     -fx-min-width: 40;
     -fx-min-height: 40;
 }
 
 .play-button:hover {
-    -fx-background-color: #8d52f0;
+    -fx-background-color: -bb-accent-hover;
 }
 
 .text-field,
 .password-field,
 .combo-box-base {
-    -fx-background-color: #101014;
-    -fx-border-color: #33333d;
+    -fx-background-color: -bb-field;
+    -fx-border-color: -bb-line-strong;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
 }
@@ -142,54 +186,54 @@
 .text-field:focused,
 .password-field:focused,
 .combo-box-base:focused {
-    -fx-border-color: #b79cff;
+    -fx-border-color: -bb-accent-light;
 }
 
 .check-box:selected .mark {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -bb-on-accent;
 }
 
 .check-box:selected .box {
-    -fx-background-color: #7c3aed;
-    -fx-border-color: #7c3aed;
+    -fx-background-color: -bb-accent;
+    -fx-border-color: -bb-accent;
 }
 
 /* Listas y tablas */
 .list-view,
 .table-view {
-    -fx-background-color: #0a0a0d;
+    -fx-background-color: -bb-bg;
     -fx-border-color: transparent;
 }
 
 .list-cell:filled:hover,
 .table-row-cell:filled:hover {
-    -fx-background-color: #1f1f27;
+    -fx-background-color: -bb-hover;
 }
 
 .list-cell:filled:selected,
 .table-row-cell:filled:selected {
-    -fx-background-color: #7c3aed;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: -bb-accent;
+    -fx-text-fill: -bb-on-accent;
 }
 
 .list-cell:filled:selected .label,
 .table-row-cell:filled:selected .table-cell {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -bb-on-accent;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #131317;
+    -fx-background-color: -bb-panel;
 }
 
 .table-view .column-header,
 .table-view .filler {
-    -fx-background-color: #131317;
-    -fx-border-color: #26262e;
+    -fx-background-color: -bb-panel;
+    -fx-border-color: -bb-line;
     -fx-border-width: 0 0 1 0;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: #9a96a8;
+    -fx-text-fill: -bb-text-muted;
 }
 
 .table-row-cell {
@@ -201,12 +245,12 @@
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: #3d3d49;
+    -fx-background-color: -bb-thumb;
     -fx-background-radius: 4;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: #7c3aed;
+    -fx-background-color: -bb-accent;
 }
 
 .scroll-bar .increment-button,
@@ -222,21 +266,21 @@
 
 /* Barra de posición */
 .slider .track {
-    -fx-background-color: #33333d;
+    -fx-background-color: -bb-line-strong;
     -fx-background-radius: 3;
 }
 
 .slider .thumb {
-    -fx-background-color: #b79cff;
+    -fx-background-color: -bb-accent-light;
 }
 
 .slider:focused .thumb {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -bb-on-accent;
 }
 
 /* Pestañas de la búsqueda */
 .tab-pane > .tab-header-area > .tab-header-background {
-    -fx-background-color: #0a0a0d;
+    -fx-background-color: -bb-bg;
 }
 
 .tab-pane .tab {
@@ -245,31 +289,31 @@
 }
 
 .tab-pane .tab .tab-label {
-    -fx-text-fill: #9a96a8;
+    -fx-text-fill: -bb-text-muted;
 }
 
 .tab-pane .tab:selected .tab-label {
-    -fx-text-fill: #b79cff;
+    -fx-text-fill: -bb-accent-light;
     -fx-font-weight: bold;
 }
 
 .tab-pane > .tab-header-area > .headers-region > .tab:selected {
-    -fx-border-color: transparent transparent #7c3aed transparent;
+    -fx-border-color: transparent transparent -bb-accent transparent;
     -fx-border-width: 0 0 2 0;
 }
 
 .tab-pane > .tab-content-area {
-    -fx-background-color: #0a0a0d;
+    -fx-background-color: -bb-bg;
 }
 
 .tooltip {
-    -fx-background-color: #26262e;
-    -fx-text-fill: #ece8f5;
+    -fx-background-color: -bb-line;
+    -fx-text-fill: -bb-text;
 }
 
 /* Carátulas */
 .cover-box {
-    -fx-background-color: #1f1f27;
+    -fx-background-color: -bb-hover;
     -fx-background-radius: 4;
 }
 
