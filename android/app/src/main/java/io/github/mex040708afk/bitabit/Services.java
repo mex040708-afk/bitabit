@@ -33,6 +33,7 @@ public final class Services {
     // La escriben los hilos del ejecutor (al iniciar o retomar la sesión) y la lee la interfaz.
     private volatile Optional<ActiveSession> session = Optional.empty();
     private volatile PlaybackController playback;
+    private final CoverLoader covers = new CoverLoader(this);
 
     Services(android.content.Context context, TokenStore tokens) {
         this.tokens = tokens;
@@ -47,6 +48,11 @@ public final class Services {
     /** El ejecutor de la app, para las llamadas que no encajen en {@link #run}. */
     public ExecutorService executor() {
         return executor;
+    }
+
+    /** Carga carátulas en las vistas, con su caché. */
+    CoverLoader covers() {
+        return covers;
     }
 
     /** El controlador de reproducción que usa el catálogo. */

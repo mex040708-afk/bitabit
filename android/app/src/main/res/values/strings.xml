@@ -28,10 +28,26 @@
     <string name="logged_out">Sesión cerrada.</string>
     <string name="logout_offline">Se ha cerrado aquí, pero no en el servidor (%1$s). Puedes cerrarla desde otro dispositivo.</string>
 
-    <!-- Pantalla principal -->
-    <string name="home_server">Servidor: %1$s</string>
-    <string name="home_loading">Comprobando la sesión…</string>
-    <string name="home_info">%1$s %2$s, API %3$s</string>
+    <!-- Catálogo -->
+    <string name="tab_albums">Álbumes</string>
+    <string name="tab_artists">Artistas</string>
+    <string name="search">Buscar</string>
+    <string name="more_options">Más opciones</string>
+    <string name="back">Atrás</string>
+    <string name="unnamed">Sin nombre</string>
+    <string name="loading">Cargando…</string>
+    <string name="albums_empty">La biblioteca no tiene álbumes todavía.</string>
+    <string name="artists_empty">La biblioteca no tiene artistas todavía.</string>
+    <string name="tracks_empty">Este álbum no tiene pistas.</string>
+    <string name="separator" translatable="false"> · </string>
+    <plurals name="album_count">
+        <item quantity="one">%d álbum</item>
+        <item quantity="other">%d álbumes</item>
+    </plurals>
+    <plurals name="track_count">
+        <item quantity="one">%d pista</item>
+        <item quantity="other">%d pistas</item>
+    </plurals>
     <string name="retry">Reintentar</string>
     <string name="logout">Cerrar sesión</string>
     <string name="logout_running">Cerrando la sesión…</string>

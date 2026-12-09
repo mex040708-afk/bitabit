@@ -2,23 +2,29 @@ package io.github.mex040708afk.bitabit;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.fragment.app.Fragment;
-import io.github.mex040708afk.bitabit.core.BitabitClient;
-import io.github.mex040708afk.bitabit.core.Contract;
+import androidx.fragment.app.FragmentManager;
 import java.util.Optional;
 
 /**
- * Pantalla principal provisional: dice a qué servidor se está conectado y deja cerrar la
- * sesión. El catálogo llegará aquí.
+ * La pantalla principal: el catálogo. Arriba, el título con «Atrás» y el menú de ajustes;
+ * en medio, la pantalla del catálogo que toque (álbumes, artistas, un artista, un álbum), y
+ * abajo, las dos pestañas. Los Fragments de dentro se mueven con el FragmentManager hijo.
  */
-public final class HomeFragment extends Fragment {
+public final class HomeFragment extends Fragment implements CatalogNavigator {
 
-    private TextView serverInfo;
-    private TextView status;
-    private Button retry;
-    private Button logout;
+    private static final String STATE_TAB = "tab";
+
+    private TextView title;
+    private View back;
+    private View tabAlbums;
+    private View tabArtists;
+    private boolean artistsTab;
+    private FragmentManager.OnBackStackChangedListener backStackListener;
 
     public HomeFragment() {
         super(R.layout.fragment_home);
@@ -27,50 +33,117 @@ public final class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        Optional<Services.ActiveSession> session = BitabitApp.services(requireContext()).session();
-        if (!session.isPresent()) {
+        if (!BitabitApp.services(requireContext()).session().isPresent()) {
             // Se recreó la app después de que el sistema la cerrara: hay que retomar la sesión.
             navigator().start();
             return;
         }
-        serverInfo = view.findViewById(R.id.server_info);
-        status = view.findViewById(R.id.status);
-        retry = view.findViewById(R.id.retry);
-        logout = view.findViewById(R.id.logout);
-        retry.setOnClickListener(v -> load(session.get()));
-        logout.setOnClickListener(v -> logout(session.get()));
-        view.findViewById(R.id.diagnostic).setOnClickListener(v -> navigator().openDiagnostic());
-        load(session.get());
+        title = view.findViewById(R.id.title);
+        back = view.findViewById(R.id.back);
+        tabAlbums = view.findViewById(R.id.tab_albums);
+        tabArtists = view.findViewById(R.id.tab_artists);
+        artistsTab = savedInstanceState != null && savedInstanceState.getBoolean(STATE_TAB);
+
+        FragmentManager children = getChildFragmentManager();
+        OnBackPressedCallback goBack = new OnBackPressedCallback(children.getBackStackEntryCount() > 0) {
+            @Override
+            public void handleOnBackPressed() {
+                children.popBackStack();
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), goBack);
+        backStackListener = () -> {
+            int depth = children.getBackStackEntryCount();
+            goBack.setEnabled(depth > 0);
+            back.setVisibility(depth > 0 ? View.VISIBLE : View.GONE);
+            title.setText(depth > 0
+                    ? children.getBackStackEntryAt(depth - 1).getName()
+                    : getString(R.string.app_name));
+        };
+        children.addOnBackStackChangedListener(backStackListener);
+
+        back.setOnClickListener(v -> children.popBackStack());
+        tabAlbums.setOnClickListener(v -> selectTab(true, false));
+        tabArtists.setOnClickListener(v -> selectTab(true, true));
+        view.findViewById(R.id.more).setOnClickListener(this::showMenu);
+        backStackListener.onBackStackChanged();
+
+        tabAlbums.setSelected(!artistsTab);
+        tabArtists.setSelected(artistsTab);
+        if (children.findFragmentById(R.id.catalog) == null) {
+            selectTab(false, artistsTab);
+        }
     }
 
-    private void load(Services.ActiveSession session) {
-        retry.setVisibility(View.GONE);
-        serverInfo.setText(getString(R.string.home_server, session.server()));
-        status.setText(R.string.home_loading);
-        BitabitClient client = session.client();
-        BitabitApp.services(requireContext()).run(getViewLifecycleOwner(),
-                () -> {
-                    Contract.Info info = client.info();
-                    // info() no pide sesión: esta llamada es la que dice si el token aún vale.
-                    client.sessions();
-                    return info;
-                },
-                info -> status.setText(getString(R.string.home_info, info.getService(),
-                        info.getServerVersion(), info.getApiVersion())),
-                e -> {
-                    if (ErrorMessages.isSessionRejected(e)) {
-                        BitabitApp.services(requireContext()).endSession();
-                        navigator().showLogin(Optional.of(getString(R.string.session_expired)));
-                        return;
-                    }
-                    status.setText(ErrorMessages.describe(e).format(getResources()));
-                    retry.setVisibility(View.VISIBLE);
-                });
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_TAB, artistsTab);
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (backStackListener != null) {
+            getChildFragmentManager().removeOnBackStackChangedListener(backStackListener);
+            backStackListener = null;
+        }
+        super.onDestroyView();
+    }
+
+    /** Cambia de pestaña y vacía lo que se hubiera abierto encima de la anterior. */
+    private void selectTab(boolean clearStack, boolean artists) {
+        FragmentManager children = getChildFragmentManager();
+        if (clearStack) {
+            if (artists == artistsTab && children.getBackStackEntryCount() == 0) {
+                return;
+            }
+            children.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        }
+        artistsTab = artists;
+        tabAlbums.setSelected(!artists);
+        tabArtists.setSelected(artists);
+        children.beginTransaction()
+                .replace(R.id.catalog, artists ? new ArtistsFragment() : new AlbumsFragment())
+                .commit();
+    }
+
+    @Override
+    public void openArtist(long artistId, String title) {
+        push(ArtistFragment.newInstance(artistId), title);
+    }
+
+    @Override
+    public void openAlbum(long albumId, String title) {
+        push(AlbumFragment.newInstance(albumId), title);
+    }
+
+    private void push(Fragment screen, String title) {
+        // El nombre de la entrada es el título que se enseña arriba mientras esté esa pantalla.
+        getChildFragmentManager().beginTransaction()
+                .replace(R.id.catalog, screen)
+                .addToBackStack(title)
+                .commit();
+    }
+
+    private void showMenu(View anchor) {
+        PopupMenu menu = new PopupMenu(requireContext(), anchor);
+        menu.inflate(R.menu.home_menu);
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.menu_diagnostic) {
+                navigator().openDiagnostic();
+                return true;
+            }
+            if (item.getItemId() == R.id.menu_logout) {
+                BitabitApp.services(requireContext()).session().ifPresent(this::logout);
+                return true;
+            }
+            return false;
+        });
+        menu.show();
     }
 
     private void logout(Services.ActiveSession session) {
-        logout.setEnabled(false);
-        status.setText(R.string.logout_running);
+        Toast.makeText(requireContext(), R.string.logout_running, Toast.LENGTH_SHORT).show();
         Services services = BitabitApp.services(requireContext());
         services.run(getViewLifecycleOwner(),
                 () -> {
