@@ -47,6 +47,7 @@ final class MainView {
             button.setToggleGroup(group);
             button.setMaxWidth(Double.MAX_VALUE);
             button.setAlignment(Pos.CENTER_LEFT);
+            button.getStyleClass().add("nav-button");
         }
         // Una sección siempre seleccionada: pulsar la activa no la apaga.
         group.selectedToggleProperty().addListener((obs, old, now) -> {
@@ -84,7 +85,7 @@ final class MainView {
         VBox menu = new VBox(6, artists, albums, search, diagnosis, spacer, server, message, logout);
         menu.setPadding(new Insets(12));
         menu.setPrefWidth(180);
-        menu.setStyle("-fx-background-color: -fx-box-border;");
+        menu.getStyleClass().add("side-menu");
         root.setLeft(menu);
     }
 

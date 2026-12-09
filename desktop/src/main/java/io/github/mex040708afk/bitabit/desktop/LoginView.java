@@ -31,10 +31,11 @@ final class LoginView {
         };
         enter.setOnAction(e -> submit.run());
         enter.setDefaultButton(true);
+        enter.getStyleClass().add("primary");
         root = new VBox(10,
                 new Label("Iniciar sesión en Bitabit"),
-                new Label("Servidor"), server,
-                new Label("Contraseña"), password,
+                new LabeledField("Servidor", server),
+                new LabeledField("Contraseña", password),
                 enter, message);
         root.setPadding(new Insets(16));
         root.setMaxWidth(420);
