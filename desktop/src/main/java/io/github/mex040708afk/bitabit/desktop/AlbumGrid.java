@@ -71,7 +71,7 @@ final class AlbumGrid extends ListView<List<AlbumSummary>> {
         RowCell() {
             box.setPadding(new Insets(4, 0, 4, 4));
             // Las filas son tiras de álbumes: que se seleccione una entera no significa nada.
-            setStyle("-fx-background-color: transparent;");
+            getStyleClass().add("album-row");
         }
 
         @Override
@@ -107,7 +107,7 @@ final class AlbumGrid extends ListView<List<AlbumSummary>> {
             setMaxWidth(TILE_WIDTH - 10);
             title.setMaxWidth(COVER);
             subtitle.setMaxWidth(COVER);
-            subtitle.setStyle("-fx-text-fill: #8a8a92; -fx-font-size: 11px;");
+            subtitle.getStyleClass().addAll("muted", "small");
             getChildren().addAll(cover, title, subtitle);
             setCursor(Cursor.HAND);
             Tooltip.install(this, tip);

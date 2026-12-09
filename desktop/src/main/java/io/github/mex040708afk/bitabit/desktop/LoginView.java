@@ -31,6 +31,7 @@ final class LoginView {
         };
         enter.setOnAction(e -> submit.run());
         enter.setDefaultButton(true);
+        enter.getStyleClass().add("primary");
         root = new VBox(10,
                 new Label("Iniciar sesión en Bitabit"),
                 new Label("Servidor"), server,

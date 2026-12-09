@@ -24,8 +24,9 @@ final class CoverBox extends StackPane {
         setPrefSize(size, size);
         setMaxSize(size, size);
         setAlignment(Pos.CENTER);
-        setStyle("-fx-background-color: #3a3a3f;");
-        placeholder.setStyle("-fx-text-fill: #8a8a92; -fx-font-size: " + (int) (size / 3) + "px;");
+        getStyleClass().add("cover-box");
+        placeholder.getStyleClass().add("muted");
+        placeholder.setStyle("-fx-font-size: " + (int) (size / 3) + "px;");
         image.setFitWidth(size);
         image.setFitHeight(size);
         image.setPreserveRatio(true);

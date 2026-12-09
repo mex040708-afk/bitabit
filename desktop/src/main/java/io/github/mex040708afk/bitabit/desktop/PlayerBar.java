@@ -40,9 +40,10 @@ final class PlayerBar implements Playback.View {
             button.setMinWidth(40);
         }
         title.setStyle("-fx-font-weight: bold;");
-        artist.setStyle("-fx-text-fill: #8a8a92;");
-        output.setStyle("-fx-text-fill: #8a8a92; -fx-font-size: 11px;");
-        problem.setStyle("-fx-text-fill: #c0392b;");
+        artist.getStyleClass().add("muted");
+        output.getStyleClass().addAll("muted", "small");
+        problem.getStyleClass().add("error");
+        playPause.getStyleClass().add("play-button");
         problem.setWrapText(true);
         problem.managedProperty().bind(problem.visibleProperty());
         problem.setVisible(false);
@@ -58,7 +59,7 @@ final class PlayerBar implements Playback.View {
         row.setAlignment(Pos.CENTER_LEFT);
         root = new VBox(4, row, output, problem);
         root.setPadding(new Insets(8, 12, 8, 12));
-        root.setStyle("-fx-border-color: -fx-box-border; -fx-border-width: 1 0 0 0;");
+        root.getStyleClass().add("player-bar");
         clear();
     }
 

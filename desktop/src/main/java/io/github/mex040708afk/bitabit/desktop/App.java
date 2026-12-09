@@ -72,6 +72,15 @@ public final class App extends Application {
     /** Solo se toca desde el hilo de JavaFX. */
     private Sessions.Active active;
 
+    /** La hoja de estilos va dentro del módulo: si falta, es un fallo de empaquetado y no se arranca. */
+    private static String stylesheet() {
+        java.net.URL css = App.class.getResource("bitabit.css");
+        if (css == null) {
+            throw new IllegalStateException("Falta bitabit.css entre los recursos del módulo");
+        }
+        return css.toExternalForm();
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
@@ -82,6 +91,7 @@ public final class App extends Application {
         boolean exitWhenDone = getParameters().getRaw().contains("--salir");
         diagnostics = new DiagnosticsView(exitWhenDone, this::exit);
         scene = new Scene(new VBox(), 1000, 680);
+        scene.getStylesheets().add(stylesheet());
         stage.setTitle("Bitabit");
         stage.setScene(scene);
 
