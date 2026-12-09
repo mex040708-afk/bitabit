@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.bitabit.core)
     implementation(libs.appcompat)
     implementation(libs.fragment)
+    implementation(libs.recyclerview)
     implementation(libs.media3.exoplayer)
     testImplementation(libs.junit)
 }
