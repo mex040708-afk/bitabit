@@ -171,13 +171,36 @@ public final class BitabitClient {
         return send(authorized(url("api/v1/albums/" + albumId)).get().build(), Album.class);
     }
 
+    /** Tamaño de miniatura que admite el contrato (parámetro {@code size}). */
+    public static final int THUMBNAIL_SIZE = 256;
+
     /**
      * La carátula del álbum, tal como la guarda el servidor (JPEG o PNG). Vacío si el álbum
      * no existe o no tiene carátula: el contrato responde 404 en los dos casos.
      */
     public Optional<byte[]> cover(long albumId) throws IOException {
         requirePositive("del álbum", albumId);
-        Request request = authorized(url("api/v1/albums/" + albumId + "/cover")).get().build();
+        return fetchCover(url("api/v1/albums/" + albumId + "/cover"));
+    }
+
+    /**
+     * La miniatura de la carátula ({@code ?size=256}). El servidor devuelve el original si el
+     * álbum no tiene miniatura, así que quien la decodifique no debe suponer el tamaño.
+     *
+     * @throws IllegalArgumentException si {@code size} no es 256, el único valor del contrato
+     */
+    public Optional<byte[]> cover(long albumId, int size) throws IOException {
+        requirePositive("del álbum", albumId);
+        if (size != THUMBNAIL_SIZE) {
+            throw new IllegalArgumentException("el servidor solo admite size=" + THUMBNAIL_SIZE + ", no " + size);
+        }
+        HttpUrl url = url("api/v1/albums/" + albumId + "/cover").newBuilder()
+                .addQueryParameter("size", Integer.toString(size)).build();
+        return fetchCover(url);
+    }
+
+    private Optional<byte[]> fetchCover(HttpUrl url) throws IOException {
+        Request request = authorized(url).get().build();
         try (Response response = http.newCall(request).execute()) {
             if (response.code() == 404) {
                 return Optional.empty();

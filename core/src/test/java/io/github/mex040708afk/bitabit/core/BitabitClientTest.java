@@ -286,6 +286,34 @@ public class BitabitClientTest {
         assertFalse(client.cover(4).isPresent());
     }
 
+    @Test
+    public void thumbnailAsksForSize256() throws Exception {
+        signIn();
+        byte[] jpeg = {(byte) 0xFF, (byte) 0xD8, 0x01};
+        server.enqueue(new MockResponse().setHeader("Content-Type", "image/jpeg")
+                .setBody(new Buffer().write(jpeg)));
+
+        byte[] cover = client.cover(4, 256).orElseThrow();
+
+        assertEquals("/api/v1/albums/4/cover?size=256", server.takeRequest().getPath());
+        assertArrayEquals(jpeg, cover);
+    }
+
+    @Test
+    public void thumbnailOfAnAlbumWithoutCoverIsEmpty() throws Exception {
+        signIn();
+        server.enqueue(json(404, "{\"error\":\"not_found\",\"message\":\"No existe.\"}"));
+
+        assertFalse(client.cover(4, 256).isPresent());
+    }
+
+    @Test
+    public void thumbnailRejectsSizesTheContractDoesNotAllow() throws Exception {
+        assertThrows(IllegalArgumentException.class, () -> client.cover(4, 128));
+        assertThrows(IllegalArgumentException.class, () -> client.cover(0, 256));
+        assertEquals(0, server.getRequestCount());
+    }
+
     /** Abre una sesión y descarta su petición, para que la siguiente sea la de cada prueba. */
     private void signIn() throws Exception {
         server.enqueue(json(201, LOGIN_BODY));

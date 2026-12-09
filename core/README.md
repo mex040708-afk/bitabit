@@ -8,6 +8,8 @@ servidor y no tiene interfaz. El contrato es `api/openapi.json` (ADR-014).
 - `BitabitClient`: el cliente de la API v1, sobre OkHttp. Inicia sesión, guarda el
   token y lo envía solo a los endpoints que lo piden. Sus llamadas esperan la
   respuesta, así que se hacen desde un hilo de fondo.
+  `cover(albumId, 256)` pide la miniatura de la carátula (el único tamaño del contrato);
+  `cover(albumId)` pide el original.
 - `ApiException`: un error del servidor, con su estado HTTP, su código del contrato y,
   si los trae, los intentos que quedan o los segundos de bloqueo.
 - `Contract`: los objetos de la API v1. Los campos que el contrato deja en `null` se
