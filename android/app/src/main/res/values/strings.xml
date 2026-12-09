@@ -36,6 +36,8 @@
     <string name="logout">Cerrar sesión</string>
     <string name="logout_running">Cerrando la sesión…</string>
 
+    <string name="playback_unavailable">Reproducción aún no disponible</string>
+
     <!-- Errores de la API (ApiException) y de la conexión -->
     <string name="error_wrong_password">Contraseña incorrecta.</string>
     <plurals name="error_wrong_password_attempts">

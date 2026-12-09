@@ -18,7 +18,7 @@ public final class BitabitApp extends Application {
                 getSharedPreferences(TokenStore.PREFS_NAME, MODE_PRIVATE),
                 new KeystoreTokenCipher(),
                 warning -> Log.w(TAG, warning));
-        services = new Services(tokens);
+        services = new Services(this, tokens);
     }
 
     /** Los servicios de la app, desde cualquier pantalla. */

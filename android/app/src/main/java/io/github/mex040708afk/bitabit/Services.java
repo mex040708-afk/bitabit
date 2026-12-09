@@ -3,6 +3,7 @@ package io.github.mex040708afk.bitabit;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.widget.Toast;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import io.github.mex040708afk.bitabit.core.BitabitClient;
@@ -31,9 +32,13 @@ public final class Services {
     private final TokenStore tokens;
     // La escriben los hilos del ejecutor (al iniciar o retomar la sesión) y la lee la interfaz.
     private volatile Optional<ActiveSession> session = Optional.empty();
+    private volatile PlaybackController playback;
 
-    Services(TokenStore tokens) {
+    Services(android.content.Context context, TokenStore tokens) {
         this.tokens = tokens;
+        // Mientras nadie registre la reproducción real, pulsar una pista avisa y no hace nada.
+        this.playback = (tracks, startIndex) -> Toast.makeText(
+                context, R.string.playback_unavailable, Toast.LENGTH_SHORT).show();
         AtomicInteger count = new AtomicInteger();
         this.executor = Executors.newFixedThreadPool(THREADS,
                 work -> new Thread(work, "bitabit-api-" + count.incrementAndGet()));
@@ -42,6 +47,16 @@ public final class Services {
     /** El ejecutor de la app, para las llamadas que no encajen en {@link #run}. */
     public ExecutorService executor() {
         return executor;
+    }
+
+    /** El controlador de reproducción que usa el catálogo. */
+    public PlaybackController playback() {
+        return playback;
+    }
+
+    /** Sustituye el controlador por defecto por el de la reproducción real. */
+    public void setPlayback(PlaybackController controller) {
+        this.playback = controller;
     }
 
     /** El {@link Handler} del hilo principal. */
