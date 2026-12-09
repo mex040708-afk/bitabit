@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tokens: los mismos colores que el escritorio (bitabit.css, ADR-024). Las vistas usan
+         estos nombres, nunca un valor suelto. -->
+    <color name="bb_background">#0a0a0d</color>
+    <color name="bb_panel">#131317</color>
+    <color name="bb_border">#26262e</color>
+    <color name="bb_text">#ece8f5</color>
+    <color name="bb_text_muted">#9a96a8</color>
+    <color name="bb_accent">#7c3aed</color>
+    <color name="bb_accent_light">#b79cff</color>
+    <color name="bb_error">#ff7b7b</color>
+    <!-- Blanco sobre el acento: 6,4:1 (AA). -->
+    <color name="bb_on_accent">#ffffff</color>
+    <!-- Respuesta al pulsar: el acento al 30 %. -->
+    <color name="bb_pressed">#4d7c3aed</color>
+</resources>
