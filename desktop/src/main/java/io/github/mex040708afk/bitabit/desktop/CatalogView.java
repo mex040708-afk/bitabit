@@ -86,7 +86,7 @@ final class CatalogView {
         this.onSessionExpired = onSessionExpired;
         this.onPlay = onPlay;
         back.setOnAction(e -> goBack());
-        title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        title.getStyleClass().add("heading");
         title.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(title, Priority.ALWAYS);
         HBox bar = new HBox(10, back, title);
@@ -262,12 +262,12 @@ final class CatalogView {
                 super.updateItem(artist, empty);
                 if (empty || artist == null) {
                     setText(null);
-                    setStyle("");
+                    Ui.unnamed(this, false);
                     return;
                 }
                 setText(Display.name(artist.getName()) + "  ·  "
                         + Display.count(artist.getAlbumCount(), "álbum", "álbumes"));
-                setStyle(Display.isBlank(artist.getName()) ? "-fx-font-style: italic;" : "");
+                Ui.unnamed(this, Display.isBlank(artist.getName()));
             }
         });
         list.setOnMouseClicked(e -> openSelected(list));
@@ -290,8 +290,8 @@ final class CatalogView {
         CoverBox cover = new CoverBox(covers, 160);
         cover.show(album);
         Label name = new Label(Display.name(album.getTitle()));
-        name.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;"
-                + (Display.isBlank(album.getTitle()) ? " -fx-font-style: italic;" : ""));
+        name.getStyleClass().add("display");
+        Ui.unnamed(name, Display.isBlank(album.getTitle()));
         name.setWrapText(true);
         String artist = album.getArtist() == null ? "" : Display.name(album.getArtist().getName());
         String year = album.getYear().map(y -> " · " + y).orElse("");
@@ -315,7 +315,7 @@ final class CatalogView {
             protected void updateItem(String text, boolean empty) {
                 super.updateItem(text, empty);
                 setText(empty ? null : text);
-                setStyle(!empty && Display.UNNAMED.equals(text) ? "-fx-font-style: italic;" : "");
+                Ui.unnamed(this, !empty && Display.UNNAMED.equals(text));
             }
         });
         table.getColumns().add(titles);

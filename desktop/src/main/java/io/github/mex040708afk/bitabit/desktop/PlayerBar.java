@@ -41,7 +41,7 @@ final class PlayerBar implements Playback.View {
         }
         title.setStyle("-fx-font-weight: bold;");
         artist.getStyleClass().add("muted");
-        output.getStyleClass().addAll("muted", "small");
+        output.getStyleClass().add("caption");
         problem.getStyleClass().add("error");
         playPause.getStyleClass().add("play-button");
         problem.setWrapText(true);
